@@ -1,11 +1,13 @@
-# Flip to $1M
+# Flip ledger rules
 
-A single-page dashboard for a reselling ledger. It shows the bankroll, what is listed, and the doubling ladder from a $10.40 CD lot toward $1M.
+## Lot IDs
 
-Open `index.html` in a browser. There is no build step and no external dependencies. On GitHub Pages the page is served from the repository root: https://16bitkas.github.io/Paper-clip-to-1m/
+- Only **purchases** get a lot number. Household items that were not bought for the flip are **L000** (cost $0). Later purchases are **L001**, **L002**, … in purchase-date order.
+- Extra costs and expenses (for example the 11/12 shipping-label printing) do **not** get a lot ID. Leave `lot_id` blank and use status `expense`. They still count against the bankroll and overall profit, and are shown as an **Expenses (no lot)** total under the per-lot P&L table — not as a row in that table.
+- Keep purchase lot IDs sequential. If an expense is dropped from the lot series, renumber later purchase lots so there is no gap (the Vinted Nintendo buy became L005 after the label-printing expense lost its number).
+- Listings whose source lot is not yet confirmed stay unassigned (blank `lot_id`). Their asking prices count in the headline Listed total but not in any lot's asking column.
 
-## Update the numbers
+## What counts as a purchase vs an expense
 
-All figures, copy, and ledger rows live in the `DATA` object near the top of `index.html`. Edit that object and refresh. The source export is `data/ledger.csv`.
-
-Light mode is the default. The header toggle stores the choice in `localStorage` under `flip-theme`.
+- A bought **item** (inventory, a lot, or an accessory purchased as a product) gets a lot ID even if it is used with another flip. The 11/02 $5.41 figure-8 power cable is a purchase (eBay order, status `bought`) and stays **L002**.
+- Operating costs such as label printing, packing supplies, or similar fees are expenses and do not get a lot number.

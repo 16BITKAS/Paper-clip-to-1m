@@ -73,8 +73,8 @@ const DATA = {
     { date: "11/02", item: "Figure-8 power cable (for PS2 Slim)", cost: 5.41, tag: "new", source: "eBay", link: null, lot: "L002" },
     { date: "11/08", item: "CD mystery box + Dell Latitude laptop, disc player, electronics", cost: 15.61, tag: "reinvested", source: "McManus HiBid, lot 1553", link: null, lot: "L003" },
     { date: "11/08", item: "Big crate of CDs", cost: 0, tag: null, source: "OfferUp", link: null, lot: "L004" },
-    { date: "11/12", item: "Shipping label printing (DKC2 + PS2)", cost: 2.75, tag: "reinvested", source: "in person", link: null, lot: "L005" },
-    { date: "11/30", item: "Old vintage Nintendo (Vinted lot: Nintendo games in carry case)", cost: 183.23, tag: "reinvested", source: "Vinted", link: "https://www.vinted.com/items/10730140272-old-vintage-nintendo", lot: "L006" }
+    { date: "11/12", item: "Shipping label printing (DKC2 + PS2)", cost: 2.75, tag: "reinvested", source: "in person", link: null, lot: null },
+    { date: "11/30", item: "Old vintage Nintendo (Vinted lot: Nintendo games in carry case)", cost: 183.23, tag: "reinvested", source: "Vinted", link: "https://www.vinted.com/items/10730140272-old-vintage-nintendo", lot: "L005" }
   ],
   sales: [
     { date: "11/05", item: "CD lot (from flip #1 box)", sale: 64.39, fees: 8.93, postage: 11.07, net: 44.39, link: null , lot: "L001"},
@@ -93,8 +93,7 @@ const DATA = {
     { id: "L002", source: "eBay", date: "11/02", status: "Open" },
     { id: "L003", source: "McManus HiBid, lot 1553", date: "11/08", status: "Open" },
     { id: "L004", source: "OfferUp", date: "11/08", status: "Open" },
-    { id: "L005", source: "in person", date: "11/12", status: "Expense" },
-    { id: "L006", source: "Vinted", date: "11/30", status: "In transit" }
+    { id: "L005", source: "Vinted", date: "11/30", status: "In transit" }
   ],
   ladder: {
     start: 10.4,
@@ -237,11 +236,11 @@ const DATA = {
     {
       date: "11/12",
       item: "Shipping label printing (DKC2 + PS2)",
-      lot: "L005",
-      kind: "buy",
+      lot: null,
+      kind: "expense",
       amount: 2.75,
       tag: "reinvested",
-      details: "Printed DKC2 and PS2 labels; no printer at home",
+      details: "Printed DKC2 and PS2 labels; no printer at home; general expense, no lot number",
       source: "in person",
       link: null
     },
@@ -391,7 +390,7 @@ const DATA = {
     {
       date: "11/30",
       item: "Old vintage Nintendo (Vinted lot: Nintendo games in carry case)",
-      lot: "L006",
+      lot: "L005",
       kind: "buy",
       amount: 183.23,
       tag: "reinvested",
@@ -986,6 +985,7 @@ const DATA = {
             </tr>
           </thead>
           <tbody id="lot-rows"></tbody>
+          <tfoot id="lot-expenses"></tfoot>
         </table>
       </div>
     </section>
@@ -1454,7 +1454,7 @@ const DATA = {
 
   function amountCell(item) {
     const span = document.createElement("span");
-    if (item.kind === "buy") {
+    if (item.kind === "buy" || item.kind === "expense") {
       span.className = "amt out";
       span.textContent = "\u2212$" + plainAmount(item.amount);
       return span;
@@ -1504,7 +1504,7 @@ const DATA = {
   }
 
   function matches(item, filterId) {
-    if (filterId === "out") return item.kind === "buy";
+    if (filterId === "out") return item.kind === "buy" || item.kind === "expense";
     if (filterId === "in") return item.kind === "sale";
     if (filterId === "list") return item.kind === "todo";
     return true;
@@ -1620,6 +1620,39 @@ const DATA = {
       );
       body.append(tr);
     });
+
+    const tfoot = document.getElementById("lot-expenses");
+    if (tfoot) {
+      tfoot.replaceChildren();
+      const expenses = (DATA.items || []).filter(function (item) { return item.kind === "expense"; });
+      const expCost = expenses.reduce(function (s, item) { return s + (item.amount || 0); }, 0);
+      const expNames = expenses.map(function (item) { return item.item; }).join("; ");
+      const tr = document.createElement("tr");
+      function cell(text, className) {
+        const td = document.createElement("td");
+        if (className) td.className = className;
+        td.textContent = text;
+        return td;
+      }
+      const pnlTd = document.createElement("td");
+      pnlTd.className = "num";
+      const pnlSpan = document.createElement("span");
+      pnlSpan.className = "amt" + (expCost > 0 ? " out" : "");
+      pnlSpan.textContent = signedUsd(-expCost);
+      pnlTd.append(pnlSpan);
+      tr.append(
+        cell("Expenses (no lot)", "nowrap"),
+        cell(expNames),
+        cell("", "nowrap"),
+        cell(usd(expCost), "num"),
+        cell(""),
+        cell(""),
+        cell(""),
+        pnlTd,
+        cell("Expense")
+      );
+      tfoot.append(tr);
+    }
   }
 
   function renderFilters() {
