@@ -24,11 +24,11 @@
    ============================================================================ */
 const DATA = {
   title: "Flip to $1M Dashboard",
-  footer: "Status as of Nov 30, 2026",
-  intro: "The bankroll is -$0.10 after the $183.23 Vinted Nintendo purchase, which exceeded the bankroll by $0.10 (covered by Allan). Ten listings could add about $203 more.",
+  footer: "Status as of Dec 1, 2026",
+  intro: "The bankroll is $11.23 after a $11.33 Vinted refund on the Nintendo lot, which arrived 12/1 with two games lost in transit (titles unidentified; refund pending, usually 5 business days). Ten listings could add about $203 more.",
   nextMove: {
     title: "Next move",
-    body: "The Vinted Nintendo lot is in transit. The ten remaining listings ask $203.00 combined."
+    body: "The Vinted Nintendo lot arrived 12/1 (Received/Open). Two games were lost in transit; a $11.33 refund is pending (usually 5 business days). The ten remaining listings ask $203.00 combined."
   },
   sections: {
     ladder: "Doubling ladder to $1M",
@@ -38,9 +38,9 @@ const DATA = {
   metrics: [
     {
       label: "Bankroll",
-      value: "💰 -$0.10",
+      value: "💰 $11.23",
       detail: "Last Sale: iPhone 17 Pro Max box, +$8.49 net",
-      amount: -0.10
+      amount: 11.23
     },
     {
       label: "Listed, asking",
@@ -93,13 +93,13 @@ const DATA = {
     { id: "L002", source: "eBay", date: "11/02", status: "Open" },
     { id: "L003", source: "McManus HiBid, lot 1553", date: "11/08", status: "Open" },
     { id: "L004", source: "OfferUp", date: "11/08", status: "Open" },
-    { id: "L005", source: "Vinted", date: "11/30", status: "In transit" }
+    { id: "L005", source: "Vinted", date: "11/30", status: "Received/Open" }
   ],
   ladder: {
     start: 10.4,
     steps: 18,
-    youAmount: -0.10,
-    youLabel: "You: -$0.10"
+    youAmount: 11.23,
+    youLabel: "You: $11.23"
   },
   filters: [
     { id: "all", label: "All" },
@@ -394,7 +394,18 @@ const DATA = {
       kind: "buy",
       amount: 183.23,
       tag: "reinvested",
-      details: "Order total $183.23, no breakdown given; in transit (shipped); exceeds bankroll by $0.10, covered by Allan",
+      details: "Order total $183.23, no breakdown given; arrived 12/1 with two games lost in transit (titles unidentified); $11.33 partial refund recorded 12/1; originally exceeded bankroll by $0.10, covered by Allan",
+      source: "Vinted",
+      link: "https://www.vinted.com/items/10730140272-old-vintage-nintendo"
+    },
+    {
+      date: "12/01",
+      item: "Vinted refund — 2 games lost in transit",
+      lot: "L005",
+      kind: "refund",
+      amount: 11.33,
+      tag: null,
+      details: "$11.33 partial refund (screenshot: Refund sent to your payment method; usually takes 5 business days). Two lost games are unidentified (Allan has not said which). Reduces L005 net cost to $171.90; bankroll -$0.10 + $11.33 = $11.23; refunded/pending",
       source: "Vinted",
       link: "https://www.vinted.com/items/10730140272-old-vintage-nintendo"
     }
@@ -1459,7 +1470,7 @@ const DATA = {
       span.textContent = "\u2212$" + plainAmount(item.amount);
       return span;
     }
-    if (item.kind === "sale") {
+    if (item.kind === "sale" || item.kind === "refund") {
       span.className = "amt in";
       span.textContent = "+$" + plainAmount(item.amount);
       return span;
@@ -1505,7 +1516,7 @@ const DATA = {
 
   function matches(item, filterId) {
     if (filterId === "out") return item.kind === "buy" || item.kind === "expense";
-    if (filterId === "in") return item.kind === "sale";
+    if (filterId === "in") return item.kind === "sale" || item.kind === "refund";
     if (filterId === "list") return item.kind === "todo";
     return true;
   }
@@ -1588,7 +1599,7 @@ const DATA = {
     body.replaceChildren();
     (DATA.lots || []).forEach(function (lot) {
       const rows = (DATA.items || []).filter(function (item) { return item.lot === lot.id; });
-      const cost = rows.reduce(function (s, item) { return s + (item.kind === "buy" ? (item.amount || 0) : 0); }, 0);
+      const cost = rows.reduce(function (s, item) { return s + (item.kind === "buy" ? (item.amount || 0) : item.kind === "refund" ? -(item.amount || 0) : 0); }, 0);
       const net = rows.reduce(function (s, item) { return s + (item.kind === "sale" ? (item.amount || 0) : 0); }, 0);
       const asking = rows.reduce(function (s, item) { return s + (item.kind === "listed" ? (item.amount || 0) : 0); }, 0);
       const sold = rows.filter(function (item) { return item.kind === "sale"; });

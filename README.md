@@ -11,3 +11,7 @@
 
 - A bought **item** (inventory, a lot, or an accessory purchased as a product) gets a lot ID even if it is used with another flip. The 11/02 $5.41 figure-8 power cable is a purchase (eBay order, status `bought`) and stays **L002**.
 - Operating costs such as label printing, packing supplies, or similar fees are expenses and do not get a lot number.
+
+## Refunds
+
+- A purchase refund is a dated row on the same lot. Use status `refunded/pending` until the refund posts, then `refunded`. Record it as a negative `cost` so the lot's net cost decreases (the original purchase row keeps its paid amount). The refund credits the bankroll. It is not a sale and does not get a sale net.
