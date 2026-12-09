@@ -24,11 +24,11 @@
    ============================================================================ */
 const DATA = {
   title: "Flip to $1M Dashboard",
-  footer: "Status as of Dec 1, 2026",
-  intro: "The bankroll is $11.23 after a $11.33 Vinted refund on the Nintendo lot, which arrived 12/1 with two games lost in transit (titles unidentified; refund pending, usually 5 business days). Twelve listings could add about $508 more.",
+  footer: "Status as of Dec 2, 2026",
+  intro: "The bankroll is $23.11 after the 30 Hip Hop R&B CD Lot sold on 12/2 (+$11.88 net). Eleven listings could add about $479 more.",
   nextMove: {
     title: "Next move",
-    body: "The Vinted Nintendo lot arrived 12/1 (Received/Open). The NES console bundle is listed at $239.99 OBO and the remaining items (NES lot of 7 games) at $65.00 OBO. Two games were lost in transit; a $11.33 refund is pending (usually 5 business days). The twelve remaining listings ask $507.99 combined."
+    body: "The Vinted Nintendo lot arrived 12/1 (Received/Open). The NES console bundle is listed at $239.99 OBO and the remaining items (NES lot of 7 games) at $65.00 OBO. Two games were lost in transit; a $11.33 refund is pending (usually 5 business days). The eleven remaining listings ask $478.99 combined."
   },
   sections: {
     ladder: "Doubling ladder to $1M",
@@ -38,15 +38,15 @@ const DATA = {
   metrics: [
     {
       label: "Bankroll",
-      value: "💰 $11.23",
-      detail: "Last Sale: iPhone 17 Pro Max box, +$8.49 net",
-      amount: 11.23
+      value: "💰 $23.11",
+      detail: "Last Sale: 30 Hip Hop R&B CD Lot, +$11.88 net",
+      amount: 23.11
     },
     {
       label: "Listed, asking",
-      value: "🏷️ $507.99",
-      detail: "12 active listings",
-      amount: 507.99
+      value: "🏷️ $478.99",
+      detail: "11 active listings",
+      amount: 478.99
     },
     {
       label: "Initial money invested",
@@ -63,7 +63,7 @@ const DATA = {
     },
     {
       label: "Sales",
-      value: "8",
+      value: "9",
       detail: "Completed sold listings"
     }
   ],
@@ -84,7 +84,8 @@ const DATA = {
     { date: "11/13", item: "Nintendo NES Game Lot of 8 Tested Working Mario Duck Hunt Klax Wrestling", sale: 45.98, fees: 7.07, postage: 7.24, net: 31.67, link: "https://www.ebay.com/itm/237175940613" , lot: "L000"},
     { date: "11/17", item: "PS2 NFS Underground (CIB) + Midnight Club 3 DUB Remix bundle", sale: 35.59, fees: 8.8, postage: 5.59, net: 21.2, link: "https://www.ebay.com/itm/237170543785" , lot: "L001"},
     { date: "11/19", item: "55 CD Lot R&B Hip Hop Soul 90s 2000s Prince Janet Jackson Mariah Carey AS IS", sale: 40, fees: 11.2, postage: 13.23, net: 15.57, link: "https://www.ebay.com/itm/237172643068", short: "55-CD lot" , lot: "L001"},
-    { date: "11/26", item: "Apple iPhone 17 Pro Max 512GB Blue (A3257, MFXM4LL/A) BOX ONLY & OEM Cable", sale: 21.55, fees: 6.53, postage: 6.53, net: 8.49, link: "https://www.ebay.com/itm/237188880476", short: "iPhone 17 Pro Max box", lot: "L000" }
+    { date: "11/26", item: "Apple iPhone 17 Pro Max 512GB Blue (A3257, MFXM4LL/A) BOX ONLY & OEM Cable", sale: 21.55, fees: 6.53, postage: 6.53, net: 8.49, link: "https://www.ebay.com/itm/237188880476", short: "iPhone 17 Pro Max box", lot: "L000" },
+    { date: "12/02", item: "30 Hip Hop R&B CD Lot Eminem Beyonce TLC Lauryn Hill & more", sale: 28.81, fees: 8.12, postage: 8.81, net: 11.88, link: "https://www.ebay.com/itm/237174065938", short: "30 Hip Hop R&B CD Lot", lot: "L003" }
   ],
   /* Lot P&L meta. Cost, sold net, and listed asking are computed from items at render time. */
   lots: [
@@ -98,8 +99,8 @@ const DATA = {
   ladder: {
     start: 10.4,
     steps: 18,
-    youAmount: 11.23,
-    youLabel: "You: $11.23"
+    youAmount: 23.11,
+    youLabel: "You: $23.11"
   },
   filters: [
     { id: "all", label: "All" },
@@ -174,7 +175,7 @@ const DATA = {
       kind: "buy",
       amount: 15.61,
       tag: "reinvested",
-      details: "Lot 1553, invoice 153002; 30 R&B/hip-hop, Tool case, Westside Riderz, Suga Free, Robin S., and ElectriX cord listed; 8 rock CDs sold; speaker, laptop, disc player still to price",
+      details: "Lot 1553, invoice 153002; 30 R&B/hip-hop sold 12/2; Tool case, Westside Riderz, Suga Free, Robin S., and ElectriX cord listed; 8 rock CDs sold; speaker, laptop, disc player still to price",
       source: "McManus HiBid",
       link: null
     },
@@ -188,17 +189,6 @@ const DATA = {
       details: "Free on OfferUp; cleaning and testing before listing",
       source: "OfferUp",
       link: null
-    },
-    {
-      date: "11/09",
-      item: "30 Hip Hop R&B CD Lot",
-      lot: "L003",
-      kind: "listed",
-      amount: 29,
-      tag: null,
-      details: "$29 OBO + $8.81 Media Mail (lowered 11/30 from $55.25, earlier from $65); from mystery box lot 1553",
-      source: "eBay",
-      link: "https://www.ebay.com/itm/237174065938"
     },
     {
       date: "11/09",
@@ -430,6 +420,17 @@ const DATA = {
       details: "$65 OBO + $6.41 shipping; no returns; seller doomguy-sells-stuff; remaining items from Vinted Nintendo lot L005; games pictured: Skate or Die, Super Mario Bros./Duck Hunt, Spy vs Spy, Xevious, Major League Baseball, Legends of the Diamond (Blockbuster rental sticker), The Simpsons: Bart vs the Space Mutants; no item URL given",
       source: "eBay",
       link: null
+    },
+    {
+      date: "12/02",
+      item: "30 Hip Hop R&B CD Lot",
+      lot: "L003",
+      kind: "sale",
+      amount: 11.88,
+      tag: null,
+      details: "Sold $20.00 + $8.81 ship = $28.81 gross excluding $1.73 tax, less $8.12 fees ($5.07 transaction + $3.05 ad fee) and $8.81 label; net $11.88; order 18-15497-05614; sold via Promoted Listings; listed 11/09 at $29 OBO",
+      source: "eBay",
+      link: "https://www.ebay.com/itm/237174065938"
     }
   ]
 };
