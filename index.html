@@ -725,6 +725,10 @@ const DATA = {
     color: var(--muted);
   }
 
+  .metric-open { cursor: pointer; }
+
+  .metric-open:hover { background: var(--hover); }
+
   .intro {
     margin: 16px 0 0;
     max-width: 46rem;
@@ -1147,6 +1151,22 @@ const DATA = {
         detail.textContent = detailText;
         card.append(detail);
       }
+      if (metric.label === "Listed, asking") {
+        card.classList.add("metric-open");
+        card.setAttribute("data-modal", "listings");
+        const action = document.createElement("button");
+        action.type = "button";
+        action.className = "count-btn";
+        action.setAttribute("aria-haspopup", "dialog");
+        action.textContent = "View listings ›";
+        action.setAttribute("aria-label", "View listings ›");
+        action.addEventListener("click", function (event) {
+          event.stopPropagation();
+          openModal("listings");
+        });
+        card.append(action);
+        card.addEventListener("click", function () { openModal("listings"); });
+      }
       metrics.append(card);
     });
 
@@ -1283,6 +1303,46 @@ const DATA = {
       const foot = document.createElement("tr");
       foot.className = "total";
       const cells = ["", "Total", "", money(total), "", "", ""];
+      cells.forEach(function (v, i) {
+        const td = document.createElement("td");
+        if (i === 3) td.className = "num";
+        td.textContent = v;
+        foot.append(td);
+      });
+      tfoot.append(foot);
+    } else if (kind === "listings") {
+      title.textContent = "Active listings";
+      head(["Date", "Lot", "Item", "Asking", "Details", "Link"]);
+      const listed = (DATA.items || []).filter(function (item) { return item.kind === "listed"; });
+      let total = 0;
+      listed.forEach(function (item) {
+        total += item.amount || 0;
+        const tr = document.createElement("tr");
+        const dateTd = document.createElement("td");
+        dateTd.className = "nowrap";
+        dateTd.textContent = item.date || "";
+        const lotTd = document.createElement("td");
+        lotTd.className = "nowrap";
+        lotTd.textContent = item.lot || "";
+        const itemTd = document.createElement("td");
+        itemTd.textContent = item.item || "";
+        const askTd = document.createElement("td");
+        askTd.className = "num";
+        const askSpan = document.createElement("span");
+        askSpan.className = "amt ask";
+        askSpan.textContent = "+$" + plainAmount(item.amount || 0) + " (asking)";
+        askTd.append(askSpan);
+        const detailsTd = document.createElement("td");
+        detailsTd.textContent = item.details || "";
+        const linkTd = document.createElement("td");
+        linkTd.className = "nowrap";
+        linkTd.append(linkEl(item.link));
+        tr.append(dateTd, lotTd, itemTd, askTd, detailsTd, linkTd);
+        tbody.append(tr);
+      });
+      const foot = document.createElement("tr");
+      foot.className = "total";
+      const cells = ["", "", "Total", money(total), "", ""];
       cells.forEach(function (v, i) {
         const td = document.createElement("td");
         if (i === 3) td.className = "num";
