@@ -24,11 +24,11 @@
    ============================================================================ */
 const DATA = {
   title: "Flip to $1M Dashboard",
-  footer: "Status as of Dec 2, 2026",
-  intro: "The bankroll is $23.11 after the 30 Hip Hop R&B CD Lot sold on 12/2 (+$11.88 net). Eleven listings could add about $479 more.",
+  footer: "Status as of Dec 16, 2026",
+  intro: "The bankroll is $33.26 after the Tool 10,000 Days CD case sold on 12/16 (+$10.15 net). Ten listings could add about $463 more.",
   nextMove: {
     title: "Next move",
-    body: "The Vinted Nintendo lot arrived 12/1 (Received/Open). The NES console bundle is listed at $239.99 OBO and the remaining items (NES lot of 7 games) at $65.00 OBO. Two games were lost in transit; a $11.33 refund is pending (usually 5 business days). The eleven remaining listings ask $478.99 combined."
+    body: "The Vinted Nintendo lot arrived 12/1 (Received/Open). The NES console bundle is listed at $239.99 OBO and the remaining items (NES lot of 7 games) at $65.00 OBO. Two games were lost in transit; a $11.33 refund is pending (usually 5 business days). The ten remaining listings ask $462.99 combined."
   },
   sections: {
     ladder: "Doubling ladder to $1M",
@@ -38,15 +38,15 @@ const DATA = {
   metrics: [
     {
       label: "Bankroll",
-      value: "💰 $23.11",
-      detail: "Last Sale: 30 Hip Hop R&B CD Lot, +$11.88 net",
-      amount: 23.11
+      value: "💰 $33.26",
+      detail: "Last Sale: Tool 10,000 Days CD case, +$10.15 net",
+      amount: 33.26
     },
     {
       label: "Listed, asking",
-      value: "🏷️ $478.99",
-      detail: "11 active listings",
-      amount: 478.99
+      value: "🏷️ $462.99",
+      detail: "10 active listings",
+      amount: 462.99
     },
     {
       label: "Initial money invested",
@@ -63,7 +63,7 @@ const DATA = {
     },
     {
       label: "Sales",
-      value: "9",
+      value: "10",
       detail: "Completed sold listings"
     }
   ],
@@ -85,7 +85,8 @@ const DATA = {
     { date: "11/17", item: "PS2 NFS Underground (CIB) + Midnight Club 3 DUB Remix bundle", sale: 35.59, fees: 8.8, postage: 5.59, net: 21.2, link: "https://www.ebay.com/itm/237170543785" , lot: "L001"},
     { date: "11/19", item: "55 CD Lot R&B Hip Hop Soul 90s 2000s Prince Janet Jackson Mariah Carey AS IS", sale: 40, fees: 11.2, postage: 13.23, net: 15.57, link: "https://www.ebay.com/itm/237172643068", short: "55-CD lot" , lot: "L001"},
     { date: "11/26", item: "Apple iPhone 17 Pro Max 512GB Blue (A3257, MFXM4LL/A) BOX ONLY & OEM Cable", sale: 21.55, fees: 6.53, postage: 6.53, net: 8.49, link: "https://www.ebay.com/itm/237188880476", short: "iPhone 17 Pro Max box", lot: "L000" },
-    { date: "12/02", item: "30 Hip Hop R&B CD Lot Eminem Beyonce TLC Lauryn Hill & more", sale: 28.81, fees: 8.12, postage: 8.81, net: 11.88, link: "https://www.ebay.com/itm/237174065938", short: "30 Hip Hop R&B CD Lot", lot: "L003" }
+    { date: "12/02", item: "30 Hip Hop R&B CD Lot Eminem Beyonce TLC Lauryn Hill & more", sale: 28.81, fees: 8.12, postage: 8.81, net: 11.88, link: "https://www.ebay.com/itm/237174065938", short: "30 Hip Hop R&B CD Lot", lot: "L003" },
+    { date: "12/16", item: "Tool – 10,000 Days (2006) – Original CD Case Only – NO DISC", sale: 18.39, fees: 3.85, postage: 4.39, net: 10.15, link: "https://www.ebay.com/itm/237174130477", short: "Tool 10,000 Days CD case", lot: "L003" }
   ],
   /* Lot P&L meta. Cost, sold net, and listed asking are computed from items at render time. */
   lots: [
@@ -99,8 +100,8 @@ const DATA = {
   ladder: {
     start: 10.4,
     steps: 18,
-    youAmount: 23.11,
-    youLabel: "You: $23.11"
+    youAmount: 33.26,
+    youLabel: "You: $33.26"
   },
   filters: [
     { id: "all", label: "All" },
@@ -175,7 +176,7 @@ const DATA = {
       kind: "buy",
       amount: 15.61,
       tag: "reinvested",
-      details: "Lot 1553, invoice 153002; 30 R&B/hip-hop sold 12/2; Tool case, Westside Riderz, Suga Free, Robin S., and ElectriX cord listed; 8 rock CDs sold; speaker, laptop, disc player still to price",
+      details: "Lot 1553, invoice 153002; 30 R&B/hip-hop sold 12/2; Tool case sold 12/16; Westside Riderz, Suga Free, Robin S., and ElectriX cord listed; 8 rock CDs sold; speaker, laptop, disc player still to price",
       source: "McManus HiBid",
       link: null
     },
@@ -189,17 +190,6 @@ const DATA = {
       details: "Free on OfferUp; cleaning and testing before listing",
       source: "OfferUp",
       link: null
-    },
-    {
-      date: "11/09",
-      item: "Tool 10,000 Days case only (no disc)",
-      lot: "L003",
-      kind: "listed",
-      amount: 16,
-      tag: null,
-      details: "$16 OBO + $4.39 Media Mail (lowered 11/30 from $19, earlier from $20); from mystery box lot 1553",
-      source: "eBay",
-      link: "https://www.ebay.com/itm/237174130477"
     },
     {
       date: "11/11",
@@ -431,6 +421,17 @@ const DATA = {
       details: "Sold $20.00 + $8.81 ship = $28.81 gross excluding $1.73 tax, less $8.12 fees ($5.07 transaction + $3.05 ad fee) and $8.81 label; net $11.88; order 18-15497-05614; sold via Promoted Listings; listed 11/09 at $29 OBO",
       source: "eBay",
       link: "https://www.ebay.com/itm/237174065938"
+    },
+    {
+      date: "12/16",
+      item: "Tool 10,000 Days case only (no disc)",
+      lot: "L003",
+      kind: "sale",
+      amount: 10.15,
+      tag: null,
+      details: "Sold $14.00 + $4.39 ship = $18.39 gross excluding $1.52 tax, less $3.85 fees ($3.45 transaction + $0.40 ad fee) and $4.39 label; net $10.15; sold via Promoted Listings; listed 11/09 at $16 OBO",
+      source: "eBay",
+      link: "https://www.ebay.com/itm/237174130477"
     }
   ]
 };
