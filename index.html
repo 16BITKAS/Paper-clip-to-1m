@@ -25,10 +25,10 @@
 const DATA = {
   title: "Flip to $1M Dashboard",
   footer: "Status as of Dec 20, 2026",
-  intro: "The bankroll is $208.47 after the NES console bundle sold on 12/20 (+$175.21 net, before the shipping label is bought). Nine listings could add about $223 more.",
+  intro: "The bankroll is $200.39 after the NES console bundle sold on 12/20 (+$167.13 net, with the shipping label penciled in at $8.08). Nine listings could add about $223 more.",
   nextMove: {
     title: "Next move",
-    body: "The NES console bundle from the Vinted Nintendo lot sold 12/20 for $175.21 net before the shipping label (ship by 12/23). The label cost is still pending and will be deducted once bought. The remaining items from the lot (NES lot of 7 games) are listed at $65.00 OBO. Two games were lost in transit; a $11.33 refund is pending (usually 5 business days). The nine remaining listings ask $223.00 combined."
+    body: "The NES console bundle from the Vinted Nintendo lot sold 12/20 for $167.13 net (ship by 12/23). The shipping label is penciled in at $8.08, the same as the buyer-paid shipping, until the actual label cost is known. The remaining items from the lot (NES lot of 7 games) are listed at $65.00 OBO. Two games were lost in transit; a $11.33 refund is pending (usually 5 business days). The nine remaining listings ask $223.00 combined."
   },
   sections: {
     ladder: "Doubling ladder to $1M",
@@ -38,9 +38,9 @@ const DATA = {
   metrics: [
     {
       label: "Bankroll",
-      value: "💰 $208.47",
-      detail: "Last Sale: NES console bundle, +$175.21 net (before shipping label)",
-      amount: 208.47
+      value: "💰 $200.39",
+      detail: "Last Sale: NES console bundle, +$167.13 net",
+      amount: 200.39
     },
     {
       label: "Listed, asking",
@@ -87,7 +87,7 @@ const DATA = {
     { date: "11/26", item: "Apple iPhone 17 Pro Max 512GB Blue (A3257, MFXM4LL/A) BOX ONLY & OEM Cable", sale: 21.55, fees: 6.53, postage: 6.53, net: 8.49, link: "https://www.ebay.com/itm/237188880476", short: "iPhone 17 Pro Max box", lot: "L000" },
     { date: "12/02", item: "30 Hip Hop R&B CD Lot Eminem Beyonce TLC Lauryn Hill & more", sale: 28.81, fees: 8.12, postage: 8.81, net: 11.88, link: "https://www.ebay.com/itm/237174065938", short: "30 Hip Hop R&B CD Lot", lot: "L003" },
     { date: "12/16", item: "Tool – 10,000 Days (2006) – Original CD Case Only – NO DISC", sale: 18.39, fees: 3.85, postage: 4.39, net: 10.15, link: "https://www.ebay.com/itm/237174130477", short: "Tool 10,000 Days CD case", lot: "L003" },
-    { date: "12/20", item: "Nintendo NES Bundle 6 Games, 2 Controllers, Zapper & Cables - Restored 72pin", sale: 208.07, fees: 32.86, postage: 0, net: 175.21, link: null, short: "NES console bundle (before shipping label)", lot: "L005" }
+    { date: "12/20", item: "Nintendo NES Bundle 6 Games, 2 Controllers, Zapper & Cables - Restored 72pin", sale: 208.07, fees: 32.86, postage: 8.08, net: 167.13, link: null, short: "NES console bundle", lot: "L005" }
   ],
   /* Lot P&L meta. Cost, sold net, and listed asking are computed from items at render time. */
   lots: [
@@ -101,8 +101,8 @@ const DATA = {
   ladder: {
     start: 10.4,
     steps: 18,
-    youAmount: 208.47,
-    youLabel: "You: $208.47"
+    youAmount: 200.39,
+    youLabel: "You: $200.39"
   },
   filters: [
     { id: "all", label: "All" },
@@ -428,9 +428,9 @@ const DATA = {
       item: "NES console bundle (6 games, 2 controllers, Zapper & cables)",
       lot: "L005",
       kind: "sale",
-      amount: 175.21,
+      amount: 167.13,
       tag: null,
-      details: "Sold $199.99 + $8.08 ship = $208.07 gross, less $32.86 fees ($28.70 transaction + $4.16 ad fee); order earnings $175.21 before shipping label; label not yet bought (ship by 12/23), its cost is pending and will be deducted later; provisional net $175.21; listed 12/01 at $239.99 OBO",
+      details: "Sold $199.99 + $8.08 ship = $208.07 gross, less $32.86 fees ($28.70 transaction + $4.16 ad fee) and $8.08 label (penciled in to match buyer-paid shipping, pending actual label receipt if different); net $167.13; listed 12/01 at $239.99 OBO",
       source: "eBay",
       link: null
     }
