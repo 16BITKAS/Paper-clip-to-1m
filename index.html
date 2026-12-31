@@ -25,10 +25,10 @@
 const DATA = {
   title: "Flip to $1M Dashboard",
   footer: "Status as of Dec 30, 2026",
-  intro: "The bankroll is $214.78 after two sales on 12/30: the Chupa Chups x IKEA lollipops (+$14.77 net) and the ElectriX extension cord (−$0.38 net). Seven listings could add about $184 more.",
+  intro: "The bankroll is $223.80 after two sales on 12/30: the Chupa Chups x IKEA lollipops (+$14.77 net) and the ElectriX extension cord (−$0.38 net). It also includes the Beatles sleeves and 19 Rock CD lot sold on 12/17 (+$9.02 net, reported late). Seven listings could add about $169 more.",
   nextMove: {
     title: "Next move",
-    body: "The ElectriX extension cord sold 12/30 for $10.00 with free shipping and lost $0.38 after fees and the $8.52 shipping label. For bulky items, consider charging the buyer for shipping or allowing more room for postage in the price. The Chupa Chups x IKEA lollipops (household item) sold 12/30 for $14.77 net; the listing is assumed to have ended. The NES console bundle from the Vinted Nintendo lot sold 12/20 for $167.13 net. Its shipping label is penciled in at $8.08, the same as the buyer-paid shipping, until the actual label cost is known. The remaining items from the lot (NES lot of 7 games) are listed at $65.00 OBO. Two games were lost in transit; a $11.33 refund is pending (usually 5 business days). The seven remaining listings ask $184.00 combined."
+    body: "The ElectriX extension cord sold 12/30 for $10.00 with free shipping and lost $0.38 after fees and the $8.52 shipping label. For bulky items, consider charging the buyer for shipping or allowing more room for postage in the price. One of two Chupa Chups x IKEA lollipop lots (household items) sold 12/30 for $14.77 net; the second lot is still listed at $24.00 OBO. The NES console bundle from the Vinted Nintendo lot sold 12/20 for $167.13 net. Its shipping label is penciled in at $8.08, the same as the buyer-paid shipping, until the actual label cost is known. The remaining items from the lot (NES lot of 7 games) are listed at $65.00 OBO. Two games were lost in transit; a $11.33 refund is pending (usually 5 business days). The Beatles sleeves and 19 Rock CD lot sold 12/17 for $9.02 net; its source lot is still not specified (pending Allan). The seven remaining listings ask $169.00 combined."
   },
   sections: {
     ladder: "Doubling ladder to $1M",
@@ -38,15 +38,15 @@ const DATA = {
   metrics: [
     {
       label: "Bankroll",
-      value: "💰 $214.78",
+      value: "💰 $223.80",
       detail: "Last Sale: ElectriX extension cord, −$0.38 net",
-      amount: 214.78
+      amount: 223.80
     },
     {
       label: "Listed, asking",
-      value: "🏷️ $184.00",
+      value: "🏷️ $169.00",
       detail: "7 active listings",
-      amount: 184
+      amount: 169
     },
     {
       label: "Initial money invested",
@@ -63,7 +63,7 @@ const DATA = {
     },
     {
       label: "Sales",
-      value: "13",
+      value: "14",
       detail: "Completed sold listings"
     }
   ],
@@ -87,6 +87,7 @@ const DATA = {
     { date: "11/26", item: "Apple iPhone 17 Pro Max 512GB Blue (A3257, MFXM4LL/A) BOX ONLY & OEM Cable", sale: 21.55, fees: 6.53, postage: 6.53, net: 8.49, link: "https://www.ebay.com/itm/237188880476", short: "iPhone 17 Pro Max box", lot: "L000" },
     { date: "12/02", item: "30 Hip Hop R&B CD Lot Eminem Beyonce TLC Lauryn Hill & more", sale: 28.81, fees: 8.12, postage: 8.81, net: 11.88, link: "https://www.ebay.com/itm/237174065938", short: "30 Hip Hop R&B CD Lot", lot: "L003" },
     { date: "12/16", item: "Tool – 10,000 Days (2006) – Original CD Case Only – NO DISC", sale: 18.39, fees: 3.85, postage: 4.39, net: 10.15, link: "https://www.ebay.com/itm/237174130477", short: "Tool 10,000 Days CD case", lot: "L003" },
+    { date: "12/17", item: "Beatles CD Sleeves White Album Case+ 19 Rock CD Lot Primus Steve Vai Stones GRRR", sale: 24.81, fees: 6.98, postage: 8.81, net: 9.02, link: "https://www.ebay.com/itm/237181958234", short: "Beatles sleeves + 19 Rock CD Lot", lot: null },
     { date: "12/20", item: "Nintendo NES Bundle 6 Games, 2 Controllers, Zapper & Cables - Restored 72pin", sale: 208.07, fees: 32.86, postage: 8.08, net: 167.13, link: null, short: "NES console bundle", lot: "L005" },
     { date: "12/30", item: "Chupa Chups x IKEA Limited Edition Meatball Flavour Lollipops - 20 Pack Novelty", sale: 24.54, fees: 4.23, postage: 5.54, net: 14.77, link: null, short: "Chupa Chups IKEA lollipops", lot: "L000" },
     { date: "12/30", item: "ElectriX 20 ft Indoor/Outdoor Grounded Moisture Resistant Cord Orange EC1625UL", sale: 10, fees: 1.86, postage: 8.52, net: -0.38, link: null, short: "ElectriX extension cord", lot: "L003" }
@@ -103,8 +104,8 @@ const DATA = {
   ladder: {
     start: 10.4,
     steps: 18,
-    youAmount: 214.78,
-    youLabel: "You: $214.78"
+    youAmount: 223.80,
+    youLabel: "You: $223.80"
   },
   filters: [
     { id: "all", label: "All" },
@@ -250,17 +251,6 @@ const DATA = {
       link: "https://www.ebay.com/itm/237174006449"
     },
     {
-      date: "11/13",
-      item: "Beatles sleeves + 19 Rock CD Lot",
-      lot: null,
-      kind: "listed",
-      amount: 39,
-      tag: null,
-      details: "$39 OBO + $8.81 Media Mail (lowered from $64.99); no new money; source lot pending Allan",
-      source: "eBay",
-      link: "https://www.ebay.com/itm/237181958234"
-    },
-    {
       date: "11/17",
       item: "NFS Underground + Midnight Club 3",
       lot: "L001",
@@ -338,6 +328,17 @@ const DATA = {
       link: "https://www.ebay.com/itm/237188880476"
     },
     {
+      date: "11/27",
+      item: "Chupa Chups x IKEA meatball lollipops (second lot)",
+      lot: "L000",
+      kind: "listed",
+      amount: 24,
+      tag: null,
+      details: "$24 OBO + shipping (price on record from 11/27); second of two separate lots, still listed after the first sold 12/30; household item, no new money",
+      source: "eBay",
+      link: null
+    },
+    {
       date: "11/28",
       item: "DreamWorks Blu-ray lot of 3 (Kung Fu Panda collection)",
       lot: "L000",
@@ -404,6 +405,17 @@ const DATA = {
       link: "https://www.ebay.com/itm/237174130477"
     },
     {
+      date: "12/17",
+      item: "Beatles sleeves + 19 Rock CD Lot",
+      lot: null,
+      kind: "sale",
+      amount: 9.02,
+      tag: null,
+      details: "Sold $24.81 gross excluding $1.20 tax (order total $26.01), less $6.98 fees ($4.38 transaction + $2.60 ad fee) and $8.81 label; net $9.02; order 26-15552-81071; sold via Promoted Listings; listed 11/13, lowered to $39 OBO from $64.99; source lot pending Allan; reported late on 12/30",
+      source: "eBay",
+      link: "https://www.ebay.com/itm/237181958234"
+    },
+    {
       date: "12/20",
       item: "NES console bundle (6 games, 2 controllers, Zapper & cables)",
       lot: "L005",
@@ -421,7 +433,7 @@ const DATA = {
       kind: "sale",
       amount: 14.77,
       tag: null,
-      details: "Sold $24.54 order total (no tax breakdown shown; may include tax), less $4.23 fees ($3.74 transaction + $0.49 ad fee) and $5.54 shipping collected by eBay from the buyer to cover the label; net $14.77; household item, no new money; listed 11/27 at $24 OBO; listing assumed to have ended; sale title says 20 Pack",
+      details: "Sold $24.54 order total (no tax breakdown shown; may include tax), less $4.23 fees ($3.74 transaction + $0.49 ad fee) and $5.54 shipping collected by eBay from the buyer to cover the label; net $14.77; household item, no new money; listed 11/27 at $24 OBO; this was one of two separate lots, and the second lot is still listed; sale title says 20 Pack",
       source: "eBay",
       link: null
     },
